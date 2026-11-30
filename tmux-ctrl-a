@@ -1,0 +1,8 @@
+#!/bin/sh
+
+tmux -L ctrl-a attach 2>/dev/null || \
+	tmux -L ctrl-a -f /dev/null new -d \
+		\; set -g prefix C-a \
+		\; unbind C-b \
+		\; bind C-a send-prefix \
+		\; attach
