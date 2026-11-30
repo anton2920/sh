@@ -117,7 +117,7 @@ jexec $NAME pkg install -y linux-steam-utils linux-nvidia-libs-580
 sysrc -j $NAME linux_enable="YES"
 
 if test "$PROTON" = "install"; then
-	jexec $NAME pkg install -y wine-proton libc6-shim nvidia-driver-580 gstreamer1-plugins-mpg123 pulseaudio libinotify
+	jexec $NAME pkg install -y wine-proton libc6-shim nvidia-driver-580 gstreamer1-plugins-mpg123 gstreamer1-libav gstreamer1-plugins-bad pulseaudio libinotify
 	PKG=/usr/local/wine-proton/bin/pkg32.sh
 	jexec $NAME /bin/sh -c "sed '/echo/d;/exit/d' $PKG >$PKG-patched && chmod +x $PKG-patched && $PKG-patched install -y wine-proton mesa-dri gstreamer1-plugins-mpg123 && $PKG-patched clean -ya"
 
